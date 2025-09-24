@@ -1,0 +1,592 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>REZZ X FILE V9 - TELEGRAM SPAMMER</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        :root {
+            --primary: #8a2be2;
+            --primary-dark: #6a1cb9;
+            --secondary: #121212;
+            --accent: #4a1e8c;
+            --text: #ffffff;
+            --text-secondary: #d8bfd8;
+            --success: #00ff8c;
+            --error: #ff4d4d;
+            --bg: #0a0a0a;
+        }
+
+        body {
+            background-color: var(--bg);
+            color: var(--text);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 850px;
+            margin: 0 auto;
+            padding: 20px;
+            position: relative;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .header-image {
+            width: 100%;
+            height: 300px; /* Diperbesar dari 200px */
+            object-fit: cover;
+            border-radius: 12px;
+            margin-bottom: 20px;
+            border: 2px solid var(--primary);
+            box-shadow: 0 0 20px rgba(138, 43, 226, 0.4);
+        }
+
+        .title {
+            font-size: 2.5rem; /* Diperbesar dari 2.2rem */
+            color: var(--primary);
+            margin-bottom: 30px;
+            text-shadow: 0 0 10px rgba(138, 43, 226, 0.7);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-weight: 700;
+        }
+
+        .card {
+            background: #131313;
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(138, 43, 226, 0.2);
+        }
+
+        .card-title {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 15px;
+            color: var(--primary);
+            text-transform: uppercase;
+            font-weight: 700;
+            font-size: 1.1rem;
+        }
+
+        .input-group {
+            margin-bottom: 15px;
+        }
+
+        .input-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+            font-weight: 600;
+            font-size: 0.9rem;
+            letter-spacing: 0.5px;
+        }
+
+        .input-wrapper {
+            position: relative;
+        }
+
+        .input-wrapper i {
+            position: absolute;
+            left: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--primary);
+        }
+
+        .input-group input {
+            width: 100%;
+            padding: 12px 12px 12px 45px;
+            border-radius: 8px;
+            border: 1px solid var(--accent);
+            background-color: rgba(26, 26, 26, 0.8);
+            color: var(--text);
+            font-size: 1rem;
+            transition: all 0.2s ease;
+        }
+
+        .input-group input:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 10px rgba(138, 43, 226, 0.4);
+        }
+
+        .spinner-group {
+            margin-bottom: 15px;
+        }
+
+        .spinner-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+            font-weight: 600;
+            font-size: 0.9rem;
+            letter-spacing: 0.5px;
+        }
+
+        .spinner-group select {
+            width: 100%;
+            padding: 12px;
+            border-radius: 8px;
+            border: 1px solid var(--accent);
+            background-color: rgba(26, 26, 26, 0.8);
+            color: var(--text);
+            font-size: 1rem;
+            appearance: none;
+            background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238a2be2' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
+            background-repeat: no-repeat;
+            background-position: right 12px center;
+            background-size: 14px;
+            transition: all 0.2s ease;
+        }
+
+        .spinner-group select:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 10px rgba(138, 43, 226, 0.4);
+        }
+
+        .custom-input {
+            display: none;
+            margin-top: 12px;
+        }
+
+        .btn {
+            background: linear-gradient(145deg, var(--primary), var(--primary-dark));
+            color: white;
+            border: none;
+            padding: 15px 20px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: 700;
+            transition: all 0.2s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            width: 100%;
+            margin-top: 20px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            box-shadow: 0 4px 10px rgba(138, 43, 226, 0.4);
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 15px rgba(138, 43, 226, 0.5);
+        }
+
+        .btn:active {
+            transform: translateY(0);
+        }
+
+        .btn i {
+            font-size: 1.1rem;
+        }
+
+        .activity-log {
+            margin-top: 25px;
+            background: #131313;
+            border-radius: 12px;
+            padding: 15px;
+            max-height: 300px;
+            overflow-y: auto;
+            border: 1px solid rgba(138, 43, 226, 0.2);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+        }
+
+        .activity-log::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        .activity-log::-webkit-scrollbar-track {
+            background: rgba(26, 26, 26, 0.8);
+            border-radius: 3px;
+        }
+
+        .activity-log::-webkit-scrollbar-thumb {
+            background: var(--primary);
+            border-radius: 3px;
+        }
+
+        .activity-log h3 {
+            color: var(--primary);
+            margin-bottom: 15px;
+            text-align: center;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-size: 1.1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .log-entry {
+            padding: 10px 12px;
+            margin-bottom: 10px;
+            border-radius: 6px;
+            background-color: rgba(37, 37, 37, 0.8);
+            border-left: 3px solid var(--primary);
+            text-transform: uppercase;
+            font-family: 'Courier New', monospace;
+            font-weight: 600;
+            font-size: 0.85rem;
+            letter-spacing: 0.5px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .log-entry i {
+            color: var(--primary);
+            font-size: 0.9rem;
+        }
+
+        .developer {
+            text-align: center;
+            margin-top: 30px;
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            padding: 12px;
+            border-top: 1px solid rgba(138, 43, 226, 0.2);
+        }
+
+        .error {
+            color: var(--error);
+            border-left-color: var(--error);
+        }
+
+        .error i {
+            color: var(--error);
+        }
+
+        .success {
+            color: var(--success);
+            border-left-color: var(--success);
+        }
+
+        .success i {
+            color: var(--success);
+        }
+
+        .info {
+            color: var(--text-secondary);
+            border-left-color: var(--text-secondary);
+        }
+
+        .spinner {
+            display: inline-block;
+            width: 16px;
+            height: 16px;
+            border: 2px solid rgba(138, 43, 226, 0.3);
+            border-radius: 50%;
+            border-top-color: var(--primary);
+            animation: spin 1s ease-in-out infinite;
+        }
+
+        .progress-bar {
+            height: 4px;
+            background: rgba(138, 43, 226, 0.2);
+            border-radius: 2px;
+            margin-top: 12px;
+            overflow: hidden;
+        }
+
+        .progress {
+            height: 100%;
+            background: linear-gradient(90deg, var(--primary), var(--primary-dark));
+            border-radius: 2px;
+            width: 0%;
+            transition: width 0.3s ease;
+        }
+
+        /* ANIMATIONS */
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        /* RESPONSIVE DESIGN */
+        @media (max-width: 768px) {
+            .container {
+                padding: 15px;
+            }
+            
+            .title {
+                font-size: 2rem; /* Diperbesar dari 1.8rem */
+            }
+            
+            .card {
+                padding: 15px;
+            }
+            
+            .header-image {
+                height: 200px; /* Diperbesar dari 150px */
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <img src="https://i.postimg.cc/nr4bkjdz/file-00000000225861f6ba05455107829e39.png" alt="Header Image" class="header-image">
+            <h1 class="title">REZZ X FILE SPAMER</h1>
+        </header>
+        
+        <div class="card">
+            <div class="card-title">
+                <i class="fas fa-key"></i>
+                <span>KONFIGURASI BOT TELEGRAM</span>
+            </div>
+            
+            <div class="input-group">
+                <label for="botToken"><i class="fas fa-code"></i> MASUKAN TOKEN BOT TELEGRAM</label>
+                <div class="input-wrapper">
+                    <i class="fas fa-key"></i>
+                    <input type="text" id="botToken" placeholder="CONTOH: 123456789:ABCDEFGHIJKLMNOPQRSTUVWXYZ">
+                </div>
+            </div>
+            
+            <div class="input-group">
+                <label for="chatId"><i class="fas fa-comment"></i> MASUKAN CHAT ID TELEGRAM</label>
+                <div class="input-wrapper">
+                    <i class="fas fa-id-card"></i>
+                    <input type="text" id="chatId" placeholder="CONTOH: 123456789">
+                </div>
+            </div>
+            
+            <div class="input-group">
+                <label for="pesan"><i class="fas fa-envelope"></i> MASUKAN PESAN YANG AKAN DIKIRIM</label>
+                <div class="input-wrapper">
+                    <i class="fas fa-edit"></i>
+                    <input type="text" id="pesan" placeholder="MASUKKAN PESAN SPAM">
+                </div>
+            </div>
+        </div>
+        
+        <div class="card">
+            <div class="card-title">
+                <i class="fas fa-sliders-h"></i>
+                <span>PENGATURAN PENGIRIMAN</span>
+            </div>
+            
+            <div class="spinner-group">
+                <label for="jumlahKirim"><i class="fas fa-list-ol"></i> PILIH JUMLAH KIRIM</label>
+                <select id="jumlahKirim">
+                    <option value="20">20 PESAN</option>
+                    <option value="50">50 PESAN</option>
+                    <option value="100">100 PESAN</option>
+                    <option value="200">200 PESAN</option>
+                    <option value="300">300 PESAN</option>
+                    <option value="500">500 PESAN</option>
+                    <option value="1000">1000 PESAN</option>
+                    <option value="custom">CUSTOM</option>
+                </select>
+            </div>
+            
+            <div class="input-group custom-input" id="customJumlahGroup">
+                <label for="customJumlah"><i class="fas fa-cog"></i> MASUKAN JUMLAH SPAM</label>
+                <div class="input-wrapper">
+                    <i class="fas fa-plus-circle"></i>
+                    <input type="number" id="customJumlah" placeholder="MASUKKAN JUMLAH CUSTOM">
+                </div>
+            </div>
+            
+            <div class="progress-bar">
+                <div class="progress" id="progressBar"></div>
+            </div>
+        </div>
+        
+        <button class="btn" id="sendSpam">
+            <i class="fas fa-paper-plane"></i>
+            <span>SEND SPAM</span>
+        </button>
+        
+        <div class="activity-log">
+            <h3>
+                <i class="fas fa-history"></i>
+                <span>AKTIVITAS</span>
+            </h3>
+            <div id="logEntries">
+                <div class="log-entry info">
+                    <i class="fas fa-info-circle"></i>
+                    <span>SISTEM SIAP. MASUKKAN KONFIGURASI DAN TEKAN SEND SPAM.</span>
+                </div>
+            </div>
+        </div>
+        
+        <div class="developer">
+            <p><i class="fas fa-code"></i> DEVELOPER @REZZ XITERZ</p>
+        </div>
+    </div>
+
+    <script>
+        // TOGGLE CUSTOM INPUT
+        const jumlahKirim = document.getElementById('jumlahKirim');
+        const customJumlahGroup = document.getElementById('customJumlahGroup');
+        
+        jumlahKirim.addEventListener('change', function() {
+            if (this.value === 'custom') {
+                customJumlahGroup.style.display = 'block';
+            } else {
+                customJumlahGroup.style.display = 'none';
+            }
+        });
+        
+        // HANDLE SPAM SENDING
+        const sendSpamBtn = document.getElementById('sendSpam');
+        const logEntries = document.getElementById('logEntries');
+        const progressBar = document.getElementById('progressBar');
+        let spamCount = 0;
+        let isSending = false;
+        
+        sendSpamBtn.addEventListener('click', async function() {
+            if (isSending) {
+                addLogEntry('SEDANG DALAM PROSES PENGIRIMAN. TUNGGU HINGGA SELESAI.', 'error');
+                return;
+            }
+            
+            const botToken = document.getElementById('botToken').value.trim();
+            const chatId = document.getElementById('chatId').value.trim();
+            const pesan = document.getElementById('pesan').value.trim();
+            let jumlah = document.getElementById('jumlahKirim').value;
+            
+            if (jumlah === 'custom') {
+                jumlah = document.getElementById('customJumlah').value;
+            }
+            
+            // VALIDASI INPUT
+            if (!botToken) {
+                addLogEntry('ERROR: TOKEN BOT TIDAK BOLEH KOSONG!', 'error');
+                return;
+            }
+            
+            if (!chatId) {
+                addLogEntry('ERROR: CHAT ID TIDAK BOLEH KOSONG!', 'error');
+                return;
+            }
+            
+            if (!pesan) {
+                addLogEntry('ERROR: PESAN TIDAK BOLEH KOSONG!', 'error');
+                return;
+            }
+            
+            if (!jumlah || isNaN(jumlah) || jumlah < 1) {
+                addLogEntry('ERROR: JUMLAH TIDAK VALID!', 'error');
+                return;
+            }
+            
+            // TAMPILKAN PESAN MULAI
+            addLogEntry(`MEMULAI SPAM KE ${jumlah} TARGET...`, 'info');
+            isSending = true;
+            sendSpamBtn.disabled = true;
+            sendSpamBtn.innerHTML = '<div class="spinner"></div><span>SEDANG MENGIRIM...</span>';
+            
+            // KIRIM PESAN SPAM
+            await sendSpamMessages(botToken, chatId, pesan, parseInt(jumlah));
+            
+            isSending = false;
+            sendSpamBtn.disabled = false;
+            sendSpamBtn.innerHTML = '<i class="fas fa-paper-plane"></i><span>SEND SPAM</span>';
+        });
+        
+        async function sendSpamMessages(botToken, chatId, message, jumlah) {
+            const url = `https://api.telegram.org/bot${botToken}/sendMessage`;
+            let successCount = 0;
+            let errorCount = 0;
+            
+            // Reset progress bar
+            progressBar.style.width = '0%';
+            
+            for (let i = 1; i <= jumlah; i++) {
+                try {
+                    const response = await fetch(url, {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json'
+                        },
+                        body: JSON.stringify({
+                            chat_id: chatId,
+                            text: message,
+                            parse_mode: 'HTML'
+                        })
+                    });
+                    
+                    const data = await response.json();
+                    
+                    if (data.ok) {
+                        successCount++;
+                        spamCount++;
+                        addLogEntry(`[ REZZ X FILE ] SUCCESS SEND SPAM [ ${spamCount} ]`, 'success');
+                    } else {
+                        errorCount++;
+                        addLogEntry(`ERROR: GAGAL MENGIRIM PESAN ${i} - ${data.description}`, 'error');
+                        
+                        // JIKA ERROR KARENA TERLALU BANYAK REQUEST, TUNGGU SEBENTAR
+                        if (data.error_code === 429) {
+                            const retryAfter = data.parameters.retry_after || 5;
+                            addLogEntry(`MENUNGGU ${retryAfter} DETIK SEBELUM MELANJUTKAN...`, 'info');
+                            await new Promise(resolve => setTimeout(resolve, retryAfter * 1000));
+                        }
+                    }
+                } catch (error) {
+                    errorCount++;
+                    addLogEntry(`ERROR: TERJADI KESALAHAN SAAT MENGIRIM PESAN ${i}`, 'error');
+                }
+                
+                // UPDATE PROGRESS BAR
+                progressBar.style.width = `${(i / jumlah) * 100}%`;
+                
+                // TUNDA ANTAR PENGIRIMAN UNTUK MENGHINDARI LIMIT
+                if (i % 20 === 0) {
+                    await new Promise(resolve => setTimeout(resolve, 100));
+                }
+            }
+            
+            addLogEntry(`PENGIRIMAN SELESAI. BERHASIL: ${successCount}, GAGAL: ${errorCount}`, 'info');
+            progressBar.style.width = '0%';
+        }
+        
+        function addLogEntry(message, type = 'success') {
+            const logEntry = document.createElement('div');
+            logEntry.className = `log-entry ${type}`;
+            
+            let iconClass = 'fas fa-check-circle';
+            if (type === 'error') iconClass = 'fas fa-exclamation-circle';
+            if (type === 'info') iconClass = 'fas fa-info-circle';
+            
+            logEntry.innerHTML = `<i class="${iconClass}"></i><span>${message}</span>`;
+            
+            logEntries.appendChild(logEntry);
+            
+            // SCROLL KE BAWAH
+            logEntries.scrollTop = logEntries.scrollHeight;
+            
+            // HAPUS LOG LAMA JIKA SUDAH TERLALU BANYAK
+            if (logEntries.children.length > 200) {
+                logEntries.removeChild(logEntries.firstChild);
+            }
+        }
+    </script>
+</body>
+</html>
